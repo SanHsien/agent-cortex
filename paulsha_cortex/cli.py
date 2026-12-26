@@ -106,7 +106,16 @@ def _help_text() -> str:
     return "\n".join(lines)
 
 
+def _tolerate_legacy_codepages() -> None:
+    """Redirected output on Windows uses the ANSI code page; never crash on text it lacks."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None and stream.errors in {"strict", "surrogateescape"}:
+            reconfigure(errors="replace")
+
+
 def main(argv: Sequence[str] | None = None, *, work_client=None) -> int:
+    _tolerate_legacy_codepages()
     args = list(sys.argv[1:] if argv is None else argv)
     if not args:
         sys.stderr.write(_USAGE)
