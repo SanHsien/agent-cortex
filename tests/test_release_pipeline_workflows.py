@@ -66,14 +66,12 @@ def test_tests_workflow_matches_release_pipeline_contract() -> None:
     jobs = payload.get("jobs", {})
     assert isinstance(jobs, dict), "tests.yml jobs must be a mapping"
 
-    pytest_job = jobs.get("pytest")
-    assert isinstance(pytest_job, dict), "tests.yml must keep the pytest job"
-
-    strategy = pytest_job.get("strategy")
-    assert isinstance(strategy, dict), "pytest job must define a Python matrix strategy"
-    matrix = strategy.get("matrix")
-    assert isinstance(matrix, dict), "pytest job matrix must be a mapping"
-    assert matrix.get("python-version") == ["3.10", "3.11", "3.12", "3.13"]
+    # Fork: Windows only, so there is no Linux version matrix (docs/DECISIONS.md, 2026-12-26).
+    pytest_job = jobs.get("pytest-windows")
+    assert isinstance(pytest_job, dict), "tests.yml must keep the pytest-windows job"
+    assert pytest_job.get("runs-on") == "windows-latest"
+    assert "python -m pytest tests" in _job_step_runs(pytest_job)
+    assert "pytest" not in jobs, "do not bring the Linux test matrix back"
 
     build_job = jobs.get("build")
     assert isinstance(build_job, dict), "tests.yml must add a build job"

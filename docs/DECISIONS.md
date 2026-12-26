@@ -159,3 +159,9 @@ porcelain 契約整批列為「待採用」，release／trust_root／qualificati
 **理由**：本次 PyPI 現行版為 9.2.0，沒有已識別的測試需求要求提高至 9.2。宣告下限是相容性承諾，不以新版發佈作為提高下限的理由。已檢視 [pytest 9.2.0 release notes](https://docs.pytest.org/en/stable/changelog.html#pytest-9-2-0-2026-10-27)，本次不修改測試行為或宣稱完成最低版本矩陣驗證。
 
 **重新評估條件**：測試開始依賴較新版 API、必要修正，或支援的 Python／pytest 相容性政策改變時，同步檢視兩個 extras 的下限與 hold。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。測試與安裝煙霧測試只在 Windows 跑 Python 3.13（實測 3.10 在 Windows 有 39 項失敗：`os.fchmod` 到 3.13 才支援 Windows，所以在 Windows 用本 repo 要 3.13）；打包留在 Linux runner。同步上游時不要帶回 Linux 測試矩陣。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。
