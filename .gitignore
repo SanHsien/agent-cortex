@@ -15,3 +15,6 @@ dist/
 
 # 上游檢查器產生的報告（workflow 讀它寫進 job summary），不進版控
 upstream-review-report.md
+
+# Reports written by the maintenance tools; rerun the tool to get a fresh one.
+/dependency-freshness-report.md
